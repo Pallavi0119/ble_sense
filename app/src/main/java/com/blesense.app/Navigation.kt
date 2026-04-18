@@ -92,7 +92,7 @@ fun AppNavigation(navController: NavHostController) {
 
         // Login screen
         composable("login") {
-            LoginScreen(
+            BleSenseLoginScreen(
                 viewModel = authViewModel,
                 onNavigateToRegister = {
                     navController.navigate("register")
@@ -138,6 +138,12 @@ fun AppNavigation(navController: NavHostController) {
             )
         }
 
+        composable("sht40_group") {
+            SHT40GroupScreen(
+                viewModel = bluetoothViewModel,
+                navController = navController
+            )
+        }
         // Game loading screen
 //        composable("game_loading") {
 //            BLEGamesScreen(navController = navController)
@@ -176,6 +182,15 @@ fun AppNavigation(navController: NavHostController) {
                 },
                 navController = navController
             )
+        }
+        composable("sensor_error_screen") {
+            SensorErrorScreen(navController = navController)
+        }
+        
+
+// Advertising screen
+        composable("advertiser_screen") {
+            AdvertisingScreen(navController = navController)
         }
 
         // Advertising data screen
@@ -249,6 +264,25 @@ fun AppNavigation(navController: NavHostController) {
             val value = backStackEntry.arguments?.getString("value")
 
             ChartScreen2(navController = navController, title = title, value = value)
+        }
+
+        // Raw data viewer screen
+        composable(
+            route = "raw_data_viewer/{deviceAddress}",
+            arguments = listOf(
+                navArgument("deviceAddress") { type = NavType.StringType }
+            )
+        ) { backStackEntry ->
+            val deviceAddress = backStackEntry.arguments?.getString("deviceAddress") ?: ""
+            RawDataViewerScreen(
+                navController = navController,
+                deviceAddress = deviceAddress,
+                viewModel = bluetoothViewModel
+            )
+        }
+
+        composable("bigadv_scanner_screen") {
+            BigAdvScannerScreen(navController = navController, viewModel = bluetoothViewModel)
         }
     }
 }
